@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WORN shop</title>
+<meta name="description" content="WORN Printing Service: all-over printed t-shirts, sweaters, joggers and tote bags in calm, soft colours.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=Nunito:wght@400..800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="WORN Printing Service, back to top"><img src="logo.png" alt="" width="44" height="44"><span>WORN</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#shop">Shop</a>
+      <a href="#collections">Collections</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="bag-btn" id="bagBtn" aria-label="Open your bag">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="bag-label">Bag</span>
+      <span class="bag-count" id="bagCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">WORN Printing Service / Print on fabric</p>
+        <h1 class="disp">Wear the <em>print.</em></h1>
+        <p class="lead">T-shirts, sweaters, joggers and tote bags with all-over prints in soft sage, mist and sand. Pick a piece, choose your colour and size, and order in a minute.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#shop">Shop the prints</a>
+          <a class="btn btn-ghost" href="#how">How it works</a>
+        </div>
+        <ul class="hero-facts">
+          <li>Sizes S to XXL</li>
+          <li>3 colourways per print</li>
+          <li>Order without an account</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="hero-tag">All-over prints</span>
+        <div class="tee" id="heroTee"></div>
+        <div class="tote" id="heroTote"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <section class="section" id="collections">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Collections</p><h2 class="disp">Pick your piece</h2></div>
+        <p>Four pieces, one print language. Start with the one you wear most.</p>
+      </div>
+      <div class="cats" id="cats"></div>
+    </div>
+  </section>
+
+  <section class="section" id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">The shop</p><h2 class="disp">Shop all prints</h2></div>
+        <p>Tap a piece to choose colour and size.</p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+        <div class="tools">
+          <span id="count" aria-live="polite"></span>
+          <label for="sort" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Sort by</label>
+          <select class="sel" id="sort">
+            <option value="featured">Most wanted</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow">Ordering</p><h2 class="disp">Three steps to your print</h2></div>
+      </div>
+      <ol class="steps">
+        <li class="step"><div class="step-n">1</div><h3>Choose</h3><p>Pick a piece and a colourway, then select your size. The preview updates with each colour.</p></li>
+        <li class="step"><div class="step-n">2</div><h3>Fill your bag</h3><p>Add as many pieces as you like, change quantities in the bag and enter your delivery details.</p></li>
+        <li class="step"><div class="step-n">3</div><h3>Confirm</h3><p>Choose how you pay and send us your order. We confirm it with you and arrange delivery.</p></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="wrap">
+    <div>
+      <a class="logo logo--big" href="#top" aria-label="WORN Printing Service, back to top"><img src="logo.png" alt="WORN Printing Service" width="96" height="96"></a>
+      <p>WORN Printing Service. All-over printed tees, sweaters, joggers and tote bags in soft sage, mist and sand.</p>
+    </div>
+    <div>
+      <p class="eyebrow" style="margin:0">Order and questions</p>
+      <div class="contact">
+        <code id="contactText">@redloom.studio</code>
+        <button class="btn btn-ghost" id="copyContact" type="button" style="padding:9px 14px">Copy</button>
+      </div>
+    </div>
+    <p class="fine">Prices are shown in Algerian dinars (DA). Product photos are illustrations of the print colourways.</p>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mName" tabindex="-1">
+  <button class="x" id="modalX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="modal-grid">
+    <div class="stage" id="mStage"></div>
+    <div class="modal-info">
+      <div>
+        <p class="eyebrow" id="mKind"></p>
+        <h2 class="disp" id="mName" style="margin-top:8px"></h2>
+        <p class="modal-price" id="mPrice" style="margin-top:12px"></p>
+      </div>
+      <p class="desc" id="mDesc"></p>
+      <div>
+        <div class="field-label">Colour <span id="mColorName"></span></div>
+        <div class="opts" id="mColors"></div>
+      </div>
+      <div>
+        <div class="field-label">Size</div>
+        <div class="opts" id="mSizes" role="group" aria-label="Size"></div>
+        <p class="err" id="mErr" role="alert"></p>
+      </div>
+      <div class="buy">
+        <div class="qty" role="group" aria-label="Quantity">
+          <button type="button" id="mMinus" aria-label="Decrease quantity">&minus;</button>
+          <output id="mQty">1</output>
+          <button type="button" id="mPlus" aria-label="Increase quantity">+</button>
+        </div>
+        <button class="btn btn-primary" id="mAdd" type="button">Add to bag</button>
+      </div>
+      <details>
+        <summary>Size guide</summary>
+        <div id="mChart" style="overflow-x:auto"></div>
+      </details>
+    </div>
+  </div>
+</div>
+
+<aside class="drawer" id="drawer" aria-labelledby="dTitle" inert>
+  <div class="drawer-head">
+    <h2 class="disp" id="dTitle">Your bag</h2>
+    <button class="x" id="drawerX" aria-label="Close bag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="drawer-body" id="dBody"></div>
+  <div class="drawer-foot" id="dFoot"></div>
+</aside>
+
+<div class="toast" id="toast" role="status"><span id="toastText"></span><button type="button" id="toastBtn">View bag</button></div>
+
+<script src="script.js"></script>
+</body>
+</html>
