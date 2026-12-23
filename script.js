@@ -68,20 +68,20 @@
     tote:{label:'Tote bag',plural:'Tote bags',sizes:['One size'],spec:'Heavy cotton canvas, 280 g/m\u00b2. Reinforced handles, all-over print.',chart:null}
   };
   var PRODUCTS=[
-    {id:'black-tee',type:'tee',name:'Blade Spirit Tee',pat:'none',price:3200,colors:['black'],photos:['img/black-front.jpg','img/black-back.jpg'],badge:'Best seller'},
-    {id:'white-tee',type:'tee',name:'Room Shambles Tee',pat:'none',price:3200,colors:['white'],photos:['img/white-front.jpg','img/white-back.jpg'],badge:'Best seller'}
+    {id:'black-tee',type:'tee',name:'Blade Spirit Tee',pat:'none',price:3200,colors:['black'],photos:['images/black-front.jpg','images/black-back.jpg'],badge:'Best seller'},
+    {id:'white-tee',type:'tee',name:'Room Shambles Tee',pat:'none',price:3200,colors:['white'],photos:['images/white-front.jpg','images/white-back.jpg'],badge:'Best seller'}
   ];
   var BY={};PRODUCTS.forEach(function(p,i){p.rank=i;BY[p.id]=p});
   Object.keys(TYPES).forEach(function(k){BY['custom-'+k]={id:'custom-'+k,type:k,name:'Custom '+TYPES[k].label.toLowerCase(),pat:'none',price:CFG.customPrice[k],colors:Object.keys(COLORS),custom:true}});
 
   /* ---------- static art ---------- */
-  $('#heroTee').innerHTML='<img src="img/black-front.jpg" alt="Black t-shirt with a flame and blade print" width="484" height="573">';
-  $('#heroTote').innerHTML='<img src="img/white-front.jpg" alt="White t-shirt with a skull and blade print" width="484" height="573">';
+  $('#heroTee').innerHTML='<img src="images/black-front.jpg" alt="Black t-shirt with a flame and blade print" width="484" height="573">';
+  $('#heroTote').innerHTML='<img src="images/white-front.jpg" alt="White t-shirt with a skull and blade print" width="484" height="573">';
   var tk='<div class="ticker-set">'+['T-shirts','Sweaters','Joggers','Tote bags','Custom prints','Print on fabric'].map(function(t){return '<span>'+t+'</span><i></i>'}).join('')+'</div>';
   $('#ticker').innerHTML=tk+tk;
 
-  /* Put your own photos here to replace the drawings on the category tiles, e.g. sweater:'img/sweater.jpg' */
-  var CAT_PHOTOS={tee:['img/black-front.jpg','img/white-front.jpg'],sweater:'',jogger:'img/jogger.jpg',tote:['img/tote.jpg','img/tote-2.jpg']};
+  /* Put your own photos here to replace the drawings on the category tiles, e.g. sweater:'images/sweater.jpg' */
+  var CAT_PHOTOS={tee:['images/black-front.jpg','images/white-front.jpg'],sweater:'',jogger:'images/jogger.jpg',tote:['images/tote.jpg','images/tote-2.jpg']};
   function catImgs(k){return [].concat(CAT_PHOTOS[k]||[]).map(function(src,i){return '<img class="ph '+(i?'ph-b':'ph-a')+'" src="'+src+'" alt="'+TYPES[k].plural+(i?' (2)':'')+'" loading="lazy">'}).join('')}
   var catDemo={tee:['stone','stripes'],sweater:['clay','grid'],jogger:['stone','bolt'],tote:['sand','dots']};
   $('#cats').innerHTML=Object.keys(TYPES).map(function(k){
