@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WORN shop</title>
-<meta name="description" content="WORN Printing Service: all-over printed t-shirts, sweaters, joggers and tote bags in calm, soft colours.">
-<link rel="icon" href="logo.png">
+<title>Raven print</title>
+<meta name="description" content="Raven print: printed t-shirts, sweaters, joggers and tote bags. Order a ready-made tee or design your own.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#f5f2ec">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&family=Nunito:wght@400..800&display=swap">
@@ -14,10 +17,11 @@
 <body>
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="WORN Printing Service, back to top"><img src="logo.png" alt="" width="44" height="44"><span>WORN</span></a>
+    <a class="logo" href="#top" aria-label="Raven print, back to top"><img src="logo.png" alt="" width="44" height="44"><span>Raven print</span></a>
     <nav class="nav" aria-label="Main">
       <a href="#shop">Shop</a>
       <a href="#collections">Collections</a>
+      <a href="#custom">Make your own</a>
       <a href="#how">How it works</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -33,21 +37,21 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <p class="eyebrow">WORN Printing Service / Print on fabric</p>
+        <p class="eyebrow">Raven print / Print on fabric</p>
         <h1 class="disp">Wear the <em>print.</em></h1>
-        <p class="lead">T-shirts, sweaters, joggers and tote bags with all-over prints in soft sage, mist and sand. Pick a piece, choose your colour and size, and order in a minute.</p>
+        <p class="lead">Printed t-shirts, sweaters, joggers and tote bags. Pick a ready-made tee, or design your own with your image, your text or a pattern.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#shop">Shop the prints</a>
-          <a class="btn btn-ghost" href="#how">How it works</a>
+          <a class="btn btn-ghost" href="#custom">Make your own</a>
         </div>
         <ul class="hero-facts">
           <li>Sizes S to XXL</li>
-          <li>3 colourways per print</li>
+          <li>Custom prints on request</li>
           <li>Order without an account</li>
         </ul>
       </div>
       <div class="hero-art" aria-hidden="true">
-        <span class="hero-tag">All-over prints</span>
+        <span class="hero-tag">Made to order</span>
         <div class="tee" id="heroTee"></div>
         <div class="tote" id="heroTote"></div>
       </div>
@@ -60,21 +64,21 @@
 
   <section class="section" id="collections">
     <div class="wrap">
-      <div class="section-head">
-        <div><p class="eyebrow">Collections</p><h2 class="disp">Pick your piece</h2></div>
-        <p>Four pieces, one print language. Start with the one you wear most.</p>
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Collections</p><h2 class="disp">What do you want to wear?</h2></div>
+        <p>Tees are ready to order. Sweaters, joggers and tote bags are made to order with your design.</p>
       </div>
-      <div class="cats" id="cats"></div>
+      <div class="cats reveal" id="cats"></div>
     </div>
   </section>
 
   <section class="section" id="shop">
     <div class="wrap">
-      <div class="section-head">
-        <div><p class="eyebrow">The shop</p><h2 class="disp">Shop all prints</h2></div>
-        <p>Tap a piece to choose colour and size.</p>
+      <div class="section-head reveal">
+        <div><p class="eyebrow">The shop</p><h2 class="disp">Ready to wear</h2></div>
+        <p>Tap a tee to see the front and back, then choose your size.</p>
       </div>
-      <div class="toolbar">
+      <div class="toolbar reveal">
         <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
         <div class="tools">
           <span id="count" aria-live="polite"></span>
@@ -90,13 +94,65 @@
     </div>
   </section>
 
+    <section class="section" id="custom">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div><p class="eyebrow">Custom order</p><h2 class="disp">Design your own</h2></div>
+        <p>Pick the piece, then choose what to print. The preview updates as you go.</p>
+      </div>
+      <div class="builder">
+        <div class="b-preview">
+          <div class="stage" id="bStage"></div>
+          <p class="b-price" id="bPrice"></p>
+          <p class="b-note">The final price is confirmed once we have seen your design.</p>
+        </div>
+        <div class="b-form">
+          <div class="b-block"><div class="field-label">1. Choose the piece</div><div class="opts" id="bType"></div></div>
+          <div class="b-block"><div class="field-label">2. Colour <span id="bColorName"></span></div><div class="opts" id="bColors"></div></div>
+          <div class="b-block">
+            <div class="field-label">3. What should we print?</div>
+            <div class="seg" id="bModes" role="group" aria-label="Print type">
+              <button type="button" data-mode="pattern" aria-pressed="true">A pattern</button>
+              <button type="button" data-mode="image" aria-pressed="false">My image</button>
+              <button type="button" data-mode="text" aria-pressed="false">My text</button>
+            </div>
+            <div class="b-panel" id="pPat"><div class="opts" id="bPats"></div></div>
+            <div class="b-panel" id="pImg" hidden>
+              <input class="sr-file" type="file" id="bFile" accept="image/png,image/jpeg,image/webp">
+              <label class="file-btn" for="bFile">Choose an image</label>
+              <p class="hint" id="bFileName"></p>
+            </div>
+            <div class="b-panel" id="pTxt" hidden>
+              <label class="b-label" for="bText">Your text</label>
+              <input id="bText" type="text" maxlength="24" placeholder="For example: RAVEN 2026" autocomplete="off">
+              <div class="field-label" style="margin-top:14px">Text colour</div>
+              <div class="opts" id="bInk"></div>
+            </div>
+            <div class="b-panel" id="bScaleWrap" hidden><div class="field-label">Print size</div><div class="opts" id="bScale"></div></div>
+          </div>
+          <div class="b-block"><div class="field-label">4. Size</div><div class="opts" id="bSizes" role="group" aria-label="Size"></div></div>
+          <div class="b-block"><label class="b-label" for="bNote">Note (optional)</label><textarea id="bNote" rows="2" placeholder="Where to place it, special wishes..."></textarea></div>
+          <p class="err" id="bErr" role="alert"></p>
+          <div class="buy">
+            <div class="qty" role="group" aria-label="Quantity">
+              <button type="button" id="bMinus" aria-label="Decrease quantity">&minus;</button>
+              <output id="bQty">1</output>
+              <button type="button" id="bPlus" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="btn btn-primary" id="bAdd" type="button">Add to bag</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="how">
     <div class="wrap">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div><p class="eyebrow">Ordering</p><h2 class="disp">Three steps to your print</h2></div>
       </div>
-      <ol class="steps">
-        <li class="step"><div class="step-n">1</div><h3>Choose</h3><p>Pick a piece and a colourway, then select your size. The preview updates with each colour.</p></li>
+      <ol class="steps reveal">
+        <li class="step"><div class="step-n">1</div><h3>Choose</h3><p>Pick a piece from the shop, or design your own and see a preview. Then select your size.</p></li>
         <li class="step"><div class="step-n">2</div><h3>Fill your bag</h3><p>Add as many pieces as you like, change quantities in the bag and enter your delivery details.</p></li>
         <li class="step"><div class="step-n">3</div><h3>Confirm</h3><p>Choose how you pay and send us your order. We confirm it with you and arrange delivery.</p></li>
       </ol>
@@ -107,17 +163,18 @@
 <footer class="site-footer" id="contact">
   <div class="wrap">
     <div>
-      <a class="logo logo--big" href="#top" aria-label="WORN Printing Service, back to top"><img src="logo.png" alt="WORN Printing Service" width="96" height="96"></a>
-      <p>WORN Printing Service. All-over printed tees, sweaters, joggers and tote bags in soft sage, mist and sand.</p>
+      <a class="logo logo--big" href="#top" aria-label="Raven print, back to top"><img src="logo.png" alt="Raven print" width="96" height="96"></a>
+      <p>Raven print. Printed tees, sweaters, joggers and tote bags, ready-made or made to your design.</p>
     </div>
     <div>
       <p class="eyebrow" style="margin:0">Order and questions</p>
       <div class="contact">
         <code id="contactText">@redloom.studio</code>
         <button class="btn btn-ghost" id="copyContact" type="button" style="padding:9px 14px">Copy</button>
+        <a class="btn btn-soft" href="https://www.instagram.com/raven_print_dz/" target="_blank" rel="noopener noreferrer" style="padding:9px 14px">Instagram</a>
       </div>
     </div>
-    <p class="fine">Prices are shown in Algerian dinars (DA). Product photos are illustrations of the print colourways.</p>
+    <p class="fine">Prices are shown in Algerian dinars (DA). Previews in the custom order section are illustrations; the final print is confirmed with you.</p>
   </div>
 </footer>
 
